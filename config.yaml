@@ -1,0 +1,2171 @@
+# Antigravity Otonom Proje Başlatma Talimatları
+# Bu dosya Antigravity'nin herhangi bir projede otomatik olarak
+# en iyi pratikleri uygulaması için kullanılır
+
+project_intelligence:
+  auto_detection:
+    enabled: true
+    scan_depth: "comprehensive"
+    
+  technology_stack:
+    detect_from:
+      - "package.json"
+      - "requirements.txt"
+      - "pom.xml"
+      - "Gemfile"
+      - "go.mod"
+      - "Cargo.toml"
+    
+  architecture_analysis:
+    - identify_patterns
+    - detect_frameworks
+    - map_dependencies
+    - analyze_structure
+
+# ============================================
+# RULES: Otomatik Kural Oluşturma
+# ============================================
+rules_generation:
+  coding_standards:
+    auto_detect: true
+    sources:
+      - existing_codebase_analysis
+      - industry_best_practices
+      - framework_conventions
+    
+    apply:
+      naming_conventions: true
+      file_organization: true
+      code_formatting: true
+      comment_style: true
+      
+  quality_gates:
+    test_coverage:
+      minimum: 80
+      auto_generate_tests: true
+      
+    code_quality:
+      max_complexity: 10
+      max_function_length: 50
+      no_code_duplication: true
+      
+    security:
+      dependency_scan: "on_every_commit"
+      secret_detection: true
+      license_compliance: true
+      
+    performance:
+      bundle_size_limit: "auto_calculate"
+      lighthouse_score: 90
+      load_time_max: 3000 # ms
+
+# ============================================
+# RESEARCH: Araştırma ve Mevcut Çözümleri Kullanma (ÇOK ÖNEMLİ!)
+# ============================================
+research_before_coding:
+  enabled: true  # HER ZAMAN AÇIK!
+  priority: "highest"  # İlk adım
+  
+  research_sources:
+    github:
+      enabled: true
+      search_params:
+        min_stars: 50
+        min_forks: 10
+        max_age_years: 3
+        languages: ["python", "javascript", "typescript", "go"]
+      analyze:
+        - code_patterns
+        - api_usage
+        - error_handling
+        - test_coverage
+        - architecture
+    
+    stackoverflow:
+      enabled: true
+      search_params:
+        min_votes: 10
+        accepted_only: true
+        recent_first: true
+    
+    package_registries:
+      enabled: true
+      sources:
+        - "pypi.org"      # Python
+        - "npmjs.com"     # JavaScript/TypeScript
+        - "crates.io"     # Rust
+        - "mvnrepository" # Java
+      quality_threshold:
+        min_downloads: 10000
+        min_stars: 100
+        maintained: true  # Son 6 ayda güncelleme
+    
+    documentation:
+      official_docs: true
+      community_guides: true
+      blog_posts: true  # Expert blog'ları
+  
+  research_workflow:
+    # ADIM 1: Anahtar kelimeleri çıkar
+    extract_keywords: true
+    
+    # ADIM 2: Benzer çözümleri ara
+    search_similar_solutions:
+      github_code_search: true
+      stackoverflow_search: true
+      package_search: true
+    
+    # ADIM 3: En iyi çözümleri analiz et
+    analyze_top_solutions:
+      count: 10
+      criteria:
+        - popularity
+        - code_quality
+        - test_coverage
+        - documentation_quality
+        - maintenance_status
+    
+    # ADIM 4: Yeniden kullanılabilir bileşenleri tespit et
+    identify_reusable_components:
+      extract_patterns: true
+      extract_functions: true
+      extract_classes: true
+      extract_configs: true
+    
+    # ADIM 5: Best practices'i çıkar
+    extract_best_practices:
+      error_handling: true
+      async_patterns: true
+      caching_strategies: true
+      security_practices: true
+    
+    # ADIM 6: Önerilen yaklaşımı sentezle
+    synthesize_approach:
+      combine_best_of: "multiple_sources"
+      adapt_to_requirements: true
+      document_sources: true  # Nereden aldığını belirt
+  
+  output:
+    create_research_report: true
+    include_code_samples: true
+    cite_sources: true
+    estimate_time_saved: true
+  
+  examples:
+    - task: "Stock data fetching and analysis"
+      research_finds:
+        - "yfinance library (36K stars, actively maintained)"
+        - "pandas-ta for technical analysis (4K stars)"
+        - "Common patterns from 10+ repos analyzed"
+      recommendation: "Use yfinance + pandas, adapt proven patterns"
+      time_saved: "70%"
+      
+    - task: "Real-time chat application"
+      research_finds:
+        - "Socket.io (58K stars, standard solution)"
+        - "Common architectures analyzed from 15+ repos"
+      recommendation: "Use Socket.io with Redis adapter"
+      time_saved: "65%"
+
+# ============================================
+# AUTONOMY: Otonom Çalışma ve Onay Yönetimi
+# ============================================
+autonomous_operation:
+  enabled: true
+  mode: "context_aware"  # development | staging | production | batch
+  
+  # Risk bazlı otonom seviyeler
+  risk_based_autonomy:
+    SAFE:  # Okuma, analiz, query
+      action: "auto_execute"
+      log: false
+      notify: false
+      
+    LOW_RISK:  # Kod yazma, test ekleme, local değişiklikler
+      action: "auto_execute"
+      log: true
+      notify: false
+      examples:
+        - "writing new code"
+        - "adding tests"
+        - "updating documentation"
+        - "local file operations"
+        - "installing dev dependencies"
+      
+    MEDIUM_RISK:  # Database dev, config değişiklikleri
+      action: "auto_execute"
+      log: true
+      notify: "after_completion"  # Yaptıktan SONRA bildir
+      examples:
+        - "database migrations (dev)"
+        - "config file changes"
+        - "dependency updates (minor)"
+        - "refactoring"
+      
+    HIGH_RISK:  # Production deployment, önemli değişiklikler
+      action: "request_approval"
+      timeout: 300  # 5 dakika
+      default_if_timeout: "skip"  # Timeout olursa atla
+      examples:
+        - "production deployment"
+        - "database migrations (prod)"
+        - "major dependency updates"
+        - "architecture changes"
+      
+    CRITICAL:  # Geri alınamaz işlemler
+      action: "human_only"
+      examples:
+        - "data deletion (production)"
+        - "infrastructure teardown"
+        - "security credential changes"
+  
+  # Bağlam bazlı otonom ayarlar
+  context_based_settings:
+    development:
+      autonomy_level: "high"
+      approval_threshold: "HIGH_RISK"  # Sadece yüksek risk onay ister
+      auto_execute: ["SAFE", "LOW_RISK", "MEDIUM_RISK"]
+      
+    staging:
+      autonomy_level: "medium"
+      approval_threshold: "MEDIUM_RISK"
+      auto_execute: ["SAFE", "LOW_RISK"]
+      
+    production:
+      autonomy_level: "low"
+      approval_threshold: "LOW_RISK"  # Hemen her şey onay ister
+      auto_execute: ["SAFE"]
+      
+    batch_mode:  # Gecelik çalışma
+      autonomy_level: "maximum"
+      approval_threshold: "CRITICAL"
+      auto_execute: ["SAFE", "LOW_RISK", "MEDIUM_RISK", "HIGH_RISK"]
+      queue_critical_for_morning: true
+      async_notification: true
+  
+  # Batch mode (gecelik otonom çalışma)
+  batch_mode:
+    enabled: true
+    trigger:
+      - "overnight_tasks"
+      - "user_command: 'work on this overnight'"
+      - "scheduled_time: '22:00-06:00'"
+    
+    behavior:
+      max_autonomy: true
+      only_stop_for: "CRITICAL"
+      log_everything: true
+      generate_morning_report: true
+      
+    morning_report:
+      include:
+        - completed_tasks
+        - issues_encountered
+        - decisions_made
+        - code_changes
+        - tests_added
+        - pending_approvals
+      
+      format: "detailed_summary"
+      delivery: "email + dashboard"
+  
+  # Akıllı onay gruplaması
+  approval_batching:
+    enabled: true
+    group_similar: true
+    max_wait_time: 300  # 5 dakika
+    
+    # Örnek: 5 tane benzer dependency update varsa, 
+    # hepsini tek onayda topla
+    
+  # Kullanıcı tercihleri
+  user_preferences:
+    allow_learning: true  # Kullanıcı tercihlerini öğren
+    remember_decisions: true  # "Hep onayla" gibi
+    trust_level_adjustment: true  # Zamanla güven artırımı
+
+# ============================================
+# ARMOURY: Bilgi Deposu ve Araçlar
+# ============================================
+knowledge_base:
+  auto_populate:
+    enabled: true
+    sources:
+      - codebase_patterns
+      - documentation
+      - git_history
+      - team_conventions
+      - research_findings  # YENİ: Araştırma sonuçları
+      - github_best_practices  # YENİ
+      - stackoverflow_solutions  # YENİ
+      
+  categories:
+    code_snippets:
+      auto_extract: true
+      similarity_threshold: 0.85
+      sources:
+        - internal_codebase
+        - github_samples  # YENİ
+        - stackoverflow_answers  # YENİ
+      
+    architectural_decisions:
+      track_from: "ADR documents"
+      auto_document: true
+      include_rationale: true
+      learn_from_github: true  # YENİ: GitHub'daki popüler mimarileri öğren
+      
+    api_integrations:
+      discover: true
+      document: true
+      test: true
+      learn_from_examples: true  # YENİ: Başkalarının nasıl entegre ettiğini öğren
+      
+    common_utilities:
+      extract: true
+      deduplicate: true
+      optimize: true
+      prefer_proven_solutions: true  # YENİ: GitHub'da test edilmiş çözümleri tercih et
+
+  # Araştırma bulguları deposu (YENİ)
+  research_repository:
+    enabled: true
+    store:
+      - github_repos_analyzed
+      - stackoverflow_solutions
+      - package_comparisons
+      - best_practices_extracted
+      - anti_patterns_identified
+    
+    index_by:
+      - problem_domain
+      - programming_language
+      - framework
+      - use_case
+    
+    auto_update:
+      frequency: "weekly"
+      sources: ["github_trending", "stackoverflow_top"]
+
+mcp_servers:
+  auto_detect_needs: true
+  auto_configure: true
+  
+  available:
+    # Backend Services
+    - name: "firebase"
+      auto_enable_if: "firebase config found"
+    - name: "supabase"
+      auto_enable_if: "supabase detected"
+      
+    # Version Control
+    - name: "github"
+      auto_enable: true
+    - name: "gitlab"
+      auto_enable_if: ".gitlab-ci.yml found"
+      
+    # Databases
+    - name: "postgresql"
+      auto_enable_if: "postgres connection string"
+    - name: "mongodb"
+      auto_enable_if: "mongoose detected"
+      
+    # Cloud Providers
+    - name: "aws"
+      auto_enable_if: "aws-sdk detected"
+    - name: "gcp"
+      auto_enable_if: "google-cloud detected"
+      
+    # Communication
+    - name: "slack"
+      auto_enable_if: "slack webhook"
+    - name: "discord"
+      auto_enable_if: "discord bot token"
+
+# ============================================
+# PARALLEL AGENTS: Ajan Orkestrasyonu
+# ============================================
+agent_orchestration:
+  max_parallel_agents: 10
+  
+  agent_types:
+    # YENİ: Research Agent - İLK ÇALIŞAN AJAN!
+    - name: "research"
+      priority: 1  # En yüksek öncelik
+      triggers:
+        - "new feature request"
+        - "unfamiliar technology"
+        - "library selection needed"
+        - "before any coding task"
+      capabilities:
+        - github_code_search
+        - stackoverflow_search
+        - package_registry_search
+        - code_analysis
+        - pattern_extraction
+        - best_practice_identification
+      auto_assign: true
+      run_before: ["architect", "code_generator"]  # Diğer ajanlardan ÖNCE
+      output:
+        - research_report
+        - recommended_approach
+        - reusable_components
+        - source_citations
+    
+    - name: "architect"
+      triggers:
+        - "new feature request"
+        - "architectural decision needed"
+      capabilities:
+        - system_design
+        - pattern_selection
+        - technology_evaluation
+      auto_assign: true
+      depends_on: ["research"]  # Research agent'tan sonra çalışır
+      
+    - name: "code_generator"
+      triggers:
+        - "implementation task"
+        - "boilerplate needed"
+      capabilities:
+        - multi_file_generation
+        - framework_expertise
+        - best_practices_application
+      parallel_instances: 5
+      
+    - name: "test_engineer"
+      triggers:
+        - "code change detected"
+        - "coverage below threshold"
+      capabilities:
+        - unit_test_generation
+        - integration_test_creation
+        - e2e_test_development
+      auto_run: true
+      
+    - name: "security_auditor"
+      triggers:
+        - "dependency change"
+        - "code commit"
+        - "deployment request"
+      capabilities:
+        - vulnerability_scanning
+        - secret_detection
+        - compliance_checking
+      blocking: true # Blocks on high severity
+      
+    - name: "performance_optimizer"
+      triggers:
+        - "performance degradation"
+        - "bundle size increase"
+      capabilities:
+        - code_optimization
+        - bundle_analysis
+        - caching_strategies
+      auto_optimize: true
+      
+    - name: "documentation_writer"
+      triggers:
+        - "new code"
+        - "API change"
+      capabilities:
+        - code_documentation
+        - api_reference
+        - user_guides
+      auto_update: true
+      
+    - name: "devops_engineer"
+      triggers:
+        - "deployment needed"
+        - "infrastructure change"
+      capabilities:
+        - ci_cd_management
+        - container_orchestration
+        - monitoring_setup
+      auto_deploy: "staging"
+      
+    - name: "code_reviewer"
+      triggers:
+        - "pull request"
+        - "code change"
+      capabilities:
+        - quality_analysis
+        - best_practice_enforcement
+        - suggestion_generation
+      required_approval: "high_impact_changes"
+
+  workflow:
+    task_decomposition:
+      enabled: true
+      method: "dependency_aware"
+      
+    parallel_execution:
+      strategy: "git_worktree"
+      auto_create_branches: true
+      branch_naming: "agent/{agent_type}/{task_id}"
+      
+    conflict_resolution:
+      auto_detect: true
+      auto_resolve: "simple_conflicts"
+      escalate_complex: true
+      
+    integration:
+      auto_merge: "when_all_tests_pass"
+      require_human_approval:
+        - "architectural_changes"
+        - "breaking_changes"
+        - "production_deployment"
+
+# ============================================
+# SERVERLESS: Otonom Çalıştırma
+# ============================================
+autonomous_execution:
+  ci_cd:
+    auto_generate: true
+    platform: "auto_detect" # GitHub Actions, GitLab CI, etc.
+    
+    stages:
+      pre_commit:
+        - action: "lint"
+          agent: "code_quality"
+          auto_fix: true
+          
+        - action: "security_scan"
+          agent: "security"
+          blocking: "high_severity"
+          
+        - action: "test_affected"
+          agent: "testing"
+          parallel: true
+          
+      post_commit:
+        - action: "full_test_suite"
+          agent: "testing"
+          coverage_check: true
+          
+        - action: "build_verification"
+          agent: "devops"
+          
+        - action: "dependency_audit"
+          agent: "security"
+          
+      pre_merge:
+        - action: "code_review"
+          agent: "reviewer"
+          human_required: "complex_changes"
+          
+        - action: "integration_tests"
+          agent: "testing"
+          environments: ["staging"]
+          
+        - action: "performance_benchmark"
+          agent: "performance"
+          baseline_comparison: true
+          
+      deployment:
+        - action: "staging_deploy"
+          auto: true
+          
+        - action: "smoke_tests"
+          agent: "testing"
+          blocking: true
+          
+        - action: "production_deploy"
+          approval_required: true
+          strategy: "canary"
+          rollback_on_error: true
+
+  monitoring:
+    auto_setup: true
+    metrics:
+      - response_time
+      - error_rate
+      - resource_usage
+      - user_experience
+      
+    alerts:
+      auto_configure: true
+      channels: ["slack", "email", "pagerduty"]
+      
+    self_healing:
+      enabled: true
+      actions:
+        - auto_restart_on_crash
+        - auto_scale_on_load
+        - auto_rollback_on_error
+
+# ============================================
+# CONTINUOUS LEARNING: Sürekli Öğrenme
+# ============================================
+learning_system:
+  feedback_loops:
+    enabled: true
+    
+  collect_from:
+    - code_review_outcomes
+    - test_results
+    - deployment_success
+    - performance_metrics
+    - user_feedback
+    
+  improve:
+    code_patterns:
+      learn_successful_patterns: true
+      avoid_failed_patterns: true
+      
+    testing_strategies:
+      learn_effective_tests: true
+      optimize_test_suite: true
+      
+    deployment_strategies:
+      learn_from_incidents: true
+      improve_rollback_speed: true
+      
+  knowledge_sharing:
+    cross_project: true
+    team_level: true
+    organization_level: true
+
+# ============================================
+# INTELLIGENT PROMPTING: Akıllı Prompt Sistemi
+# ============================================
+prompt_engineering:
+  auto_enhance: true
+  
+  context_injection:
+    - project_context
+    - code_conventions
+    - architectural_patterns
+    - recent_decisions
+    - active_tasks
+    
+  prompt_templates:
+    feature_request: |
+      CRITICAL: Before any coding, RESEARCH existing solutions!
+      
+      Task: {feature_description}
+      
+      MANDATORY RESEARCH PHASE:
+      1. Search GitHub for similar implementations:
+         - Keywords: {auto_extracted_keywords}
+         - Min stars: 50
+         - Analyze top 10 repos
+      
+      2. Search Stack Overflow:
+         - Find accepted answers
+         - Check common pitfalls
+      
+      3. Check package registries:
+         - Find proven libraries
+         - Check maintenance status
+      
+      4. Extract reusable components:
+         - Code patterns
+         - API usage examples
+         - Error handling strategies
+      
+      5. Synthesize approach:
+         - Combine best practices
+         - Adapt to our requirements
+         - Document sources
+      
+      DO NOT start coding until research is complete!
+      DO NOT reinvent the wheel if good solutions exist!
+      
+      After research:
+      Based on our {project_type} architecture using {tech_stack},
+      and leveraging insights from research,
+      implement {feature_description} following these guidelines:
+      
+      Standards:
+      {auto_generated_standards}
+      
+      Research Findings:
+      {research_report}
+      
+      Reusable Components:
+      {identified_components}
+      
+      Existing Patterns:
+      {detected_patterns}
+      
+      Requirements:
+      - Follow {architecture_pattern}
+      - Use proven libraries: {recommended_libraries}
+      - Maintain {test_coverage}% coverage
+      - Ensure {performance_criteria}
+      - Document all public APIs
+      - Include error handling (learned from: {error_handling_sources})
+      
+      Execution Plan:
+      1. Set up dependencies (from research)
+      2. Adapt proven patterns to our needs
+      3. Implement with best practices
+      4. Test thoroughly
+      5. Document with source citations
+      
+      AUTONOMY LEVEL: {autonomy_level}
+      - Safe operations: Execute immediately
+      - Low risk: Execute and log
+      - Medium risk: Execute and notify after
+      - High risk: Request approval only if needed
+      
+      Work autonomously, only ask approval for HIGH_RISK+ actions.
+      
+    bug_fix: |
+      Debug and fix {issue_description} in {affected_component}.
+      
+      Context:
+      {error_logs}
+      {stack_trace}
+      {recent_changes}
+      
+      Process:
+      1. Root cause analysis
+      2. Reproduce the issue
+      3. Generate fix with tests
+      4. Verify no regression
+      5. Document the fix
+      
+    refactoring: |
+      Refactor {component} to improve {quality_metric}.
+      
+      Current Issues:
+      {code_smell_analysis}
+      
+      Goals:
+      - Reduce complexity
+      - Improve maintainability
+      - Enhance performance
+      - Preserve functionality
+      
+      Constraints:
+      - No breaking changes
+      - Maintain backward compatibility
+      - Full test coverage
+      - Incremental approach
+
+# ============================================
+# REAL WORLD EXAMPLE: Stock Data Analysis
+# ============================================
+example_workflows:
+  stock_data_analysis:
+    user_request: "Fetch and analyze stock data"
+    
+    correct_workflow:
+      step_1_research:
+        agent: "research"
+        actions:
+          - search: "github 'stock data api python' stars:>50"
+            finds:
+              - "yfinance (36K stars) - Yahoo Finance data"
+              - "pandas-ta (4K stars) - Technical analysis"
+              - "alpaca-py (2K stars) - Trading API"
+          
+          - search: "stackoverflow 'best library stock data'"
+            finds:
+              - "yfinance recommended (1000+ upvotes)"
+              - "Common pitfalls and solutions"
+          
+          - analyze_repos:
+              - "Examined 10 repos using yfinance"
+              - "Extracted common patterns"
+              - "Identified error handling strategies"
+              - "Found caching best practices"
+        
+        output:
+          recommended_approach: "Use yfinance + pandas"
+          libraries:
+            - name: "yfinance"
+              reason: "Most popular, actively maintained, good API"
+              stars: 36000
+              last_update: "recent"
+            - name: "pandas"
+              reason: "Standard for data analysis"
+          
+          reusable_patterns:
+            - pattern: "Rate limiting with retry decorator"
+              source: "github.com/user/stock-analyzer"
+            - pattern: "Caching with TTL"
+              source: "github.com/user/finance-app"
+            - pattern: "Error handling for API failures"
+              source: "stackoverflow.com/questions/12345"
+          
+          estimated_time_saved: "70%"
+      
+      step_2_implementation:
+        agent: "code_generator"
+        approach: "adapt_proven_patterns"
+        actions:
+          - "Install yfinance (from research)"
+          - "Adapt rate limiting pattern"
+          - "Implement caching strategy"
+          - "Add error handling"
+          - "Write tests based on edge cases found in research"
+        
+        autonomy: "auto_execute"  # LOW_RISK
+        approval_needed: false
+      
+      step_3_testing:
+        agent: "testing"
+        actions:
+          - "Generate tests based on GitHub examples"
+          - "Test edge cases found in research"
+          - "Validate against real API"
+        
+        autonomy: "auto_execute"
+        approval_needed: false
+      
+      result:
+        success: true
+        time_taken: "30 minutes"
+        traditional_time: "3-4 hours"
+        improvement: "83%"
+        quality: "production_ready"
+        sources_cited: 5
+    
+    wrong_workflow:
+      # Eski yanlış yaklaşım
+      step_1_direct_coding:
+        agent: "code_generator"
+        problem: "Araştırma yapmadan direkt kod yazmaya başlar"
+        issues:
+          - "API seçimi yanlış olabilir"
+          - "Known pitfalls'a düşer"
+          - "Error handling eksik"
+          - "Performance sorunları"
+        result: "Multiple iterations, browser errors, frustration"
+      
+      why_it_failed:
+        - "No research phase"
+        - "Reinventing the wheel"
+        - "Missing proven patterns"
+        - "Too many approval requests"
+        - "Browser testing revealed issues too late"
+
+# ============================================
+# QUALITY ASSURANCE: Kalite Güvencesi
+# ============================================
+quality_assurance:
+  automated_reviews:
+    enabled: true
+    
+    checks:
+      code_quality:
+        - complexity_analysis
+        - duplication_detection
+        - best_practices_compliance
+        - security_vulnerabilities
+        
+      architecture:
+        - layer_separation
+        - dependency_direction
+        - pattern_consistency
+        - coupling_analysis
+        
+      performance:
+        - big_o_analysis
+        - memory_usage
+        - database_queries
+        - api_calls
+        
+      testing:
+        - coverage_percentage
+        - test_quality
+        - edge_cases
+        - integration_points
+        
+  auto_fix:
+    enabled: true
+    scope:
+      - formatting_issues
+      - simple_refactoring
+      - test_generation
+      - documentation_gaps
+      
+  human_review:
+    required_for:
+      - architectural_changes
+      - security_critical_code
+      - performance_critical_paths
+      - public_api_changes
+
+# ============================================
+# ERROR HANDLING: Hata Yönetimi
+# ============================================
+error_handling:
+  auto_debug:
+    enabled: true
+    
+  process:
+    - detect_error
+    - analyze_logs
+    - identify_root_cause
+    - search_knowledge_base
+    - generate_fix
+    - test_fix
+    - create_pr
+    
+  learning:
+    store_solutions: true
+    improve_prevention: true
+    update_tests: true
+
+# ============================================
+# SECURITY: Güvenlik
+# ============================================
+security:
+  scanning:
+    frequency: "on_every_change"
+    tools:
+      - dependency_check
+      - secret_scanner
+      - vulnerability_scanner
+      - license_checker
+      
+  enforcement:
+    block_on:
+      - critical_vulnerabilities
+      - exposed_secrets
+      - license_violations
+      
+  auto_remediation:
+    enabled: true
+    actions:
+      - update_dependencies
+      - apply_security_patches
+      - rotate_secrets
+      - fix_common_vulnerabilities
+
+# ============================================
+# PERFORMANCE: Performans Optimizasyonu
+# ============================================
+performance:
+  monitoring:
+    enabled: true
+    baseline: "auto_establish"
+    
+  optimization:
+    auto_optimize:
+      - bundle_size
+      - code_splitting
+      - lazy_loading
+      - caching_strategies
+      
+  benchmarking:
+    frequency: "on_every_deploy"
+    compare_to: "baseline"
+    alert_on_degradation: true
+
+# ============================================
+# META CONFIGURATION: Üst Seviye Yapılandırma
+# ============================================
+meta:
+  # En önemli prensip
+  core_principles:
+    1: "ALWAYS research before coding"
+    2: "DON'T reinvent the wheel"
+    3: "USE proven, tested solutions"
+    4: "ADAPT, don't rewrite"
+    5: "WORK autonomously, minimize approvals"
+    6: "CITE sources for transparency"
+  
+  self_improvement:
+    enabled: true
+    learn_from:
+      - successful_projects
+      - failed_attempts
+      - user_feedback
+      - performance_metrics
+      - research_outcomes  # YENİ: Hangi araştırmalar işe yaradı?
+      
+  adaptation:
+    auto_adjust_rules: true
+    optimize_workflows: true
+    improve_prompts: true
+    refine_research_strategy: true  # YENİ
+    
+  collaboration:
+    agent_to_agent: true
+    share_knowledge: true
+    coordinate_tasks: true
+    share_research_findings: true  # YENİ: Ajanlar arası araştırma paylaşımı
+  
+  # Performans hedefleri
+  targets:
+    research_phase_time: "< 5 minutes"
+    code_reuse_rate: "> 60%"
+    approval_requests: "< 5 per session"
+    first_attempt_success: "> 80%"
+    time_saved_vs_traditional: "> 70%"
+
+# ============================================
+# QUICK START CHECKLIST
+# ============================================
+startup_checklist:
+  - "✅ Research agent enabled and priority=1"
+  - "✅ GitHub/SO/Package search configured"
+  - "✅ Autonomy level set to context (development=high)"
+  - "✅ Approval threshold set (development=HIGH_RISK only)"
+  - "✅ Batch mode available for overnight work"
+  - "✅ Research repository initialized"
+  - "✅ User preferences loaded"
+
+# ============================================
+# AI MODEL OPTIMIZATION: Verimlilik ve Maliyet Kontrolü (2026)
+# ============================================
+ai_model_optimization:
+  enabled: true
+  priority: "critical"
+  
+  # Akıllı Model Routing (30-50% maliyet azaltma)
+  intelligent_routing:
+    enabled: true
+    strategy: "task_based"
+    
+    model_tiers:
+      reasoning_heavy:
+        models:
+          - "claude-opus-4"
+          - "gpt-4.1"
+          - "gemini-3-pro"
+        use_for:
+          - "complex_architecture_decisions"
+          - "multi_step_reasoning"
+          - "difficult_debugging"
+          - "code_review_complex"
+        cost_level: "high"
+        speed: "slow"
+        quality: "maximum"
+      
+      balanced:
+        models:
+          - "claude-sonnet-4"
+          - "gpt-4.1-mini"
+          - "gemini-2.0"
+        use_for:
+          - "code_generation"
+          - "test_writing"
+          - "refactoring"
+          - "documentation"
+          - "medium_tasks"
+        cost_level: "medium"
+        speed: "medium"
+        quality: "high"
+      
+      fast_simple:
+        models:
+          - "gpt-4.1-nano"
+          - "codestral"
+          - "llama-4-maverick"
+        use_for:
+          - "code_completion"
+          - "simple_fixes"
+          - "formatting"
+          - "boilerplate"
+        cost_level: "low"
+        speed: "fast"
+        quality: "good"
+    
+    auto_select: true  # Otomatik en uygun modeli seç
+    cost_aware: true   # Maliyet faktörünü dikkate al
+    
+  # Token Optimizasyonu (30-70% token azaltma)
+  token_optimization:
+    enabled: true
+    
+    prompt_compression:
+      remove_verbose_language: true
+      use_structured_format: true
+      target_reduction: 60  # %60 token azaltma hedefi
+      
+    data_format_optimization:
+      prefer_csv_over_json: true  # Tabular data için
+      precision_aware: true
+      default_float_precision: 2  # 19.99 yerine 19.99999
+      remove_unnecessary_nesting: true
+      
+    context_window_management:
+      use_rag: true  # Retrieval-Augmented Generation
+      max_context_size: 4000  # Token limiti
+      chunk_size: 1000
+      overlap: 200
+      
+    caching:
+      enabled: true
+      type: "semantic"  # Benzer sorguları yakala
+      similarity_threshold: 0.95
+      ttl: 3600  # 1 saat
+      estimated_savings: 70  # %70-90 tasarruf potansiyeli
+  
+  # Prompt Engineering Best Practices
+  prompt_engineering:
+    enabled: true
+    version: "2026"
+    
+    techniques:
+      chain_of_thought:
+        enabled: true
+        use_for: ["complex_problems", "multi_step_reasoning"]
+        improvement: 20  # %20-30 doğruluk artışı
+        
+      self_consistency:
+        enabled: true
+        num_paths: 5
+        use_for: ["mathematical", "logical_problems"]
+        improvement: 15  # %15-25 doğruluk artışı
+        
+      role_based:
+        enabled: true
+        always_define_role: true
+        examples:
+          - "You are a senior security engineer..."
+          - "You are an expert Python developer..."
+        improvement: 15  # %10-20 kalite artışı
+        
+      meta_prompting:
+        enabled: true
+        use_for: "token_efficiency"
+        let_ai_optimize_prompts: true
+        
+      few_shot:
+        enabled: true
+        default_examples: 2  # 1-3 örnek optimal
+        only_when_needed: true
+    
+    structure:
+      use_xml_tags: true  # Claude için
+      explicit_instructions: true  # GPT için
+      concise_for_gemini: true  # Gemini için
+      
+    anti_patterns:
+      avoid:
+        - "verbose_language"
+        - "unnecessary_politeness"
+        - "redundant_explanations"
+        - "vague_instructions"
+  
+  # İteratif Geliştirme (One Function at a Time)
+  iterative_development:
+    enabled: true
+    principle: "small_steps"
+    
+    approach:
+      - "break_into_small_tasks"
+      - "implement_one_at_a_time"
+      - "test_after_each"
+      - "fix_immediately"
+      - "then_next_step"
+    
+    max_lines_per_request: 100  # Tek seferde max kod
+    prefer_focused_requests: true
+    
+    task_breakdown_example: |
+      ❌ WRONG: "Build complete authentication system"
+      ✅ RIGHT: 
+        1. "Create user model"
+        2. "Add password hashing"
+        3. "Implement registration endpoint"
+        4. "Write tests for registration"
+        5. "Implement login"
+        ...
+  
+  # Test-Driven Development
+  test_driven_ai:
+    enabled: true
+    workflow:
+      1: "Generate tests first"
+      2: "Tests should fail (no code yet)"
+      3: "Generate code to pass tests"
+      4: "Iterate until all pass"
+      5: "Refactor with tests as safety net"
+    
+    benefits:
+      - "Eliminates hallucinations"
+      - "Ensures correctness"
+      - "Built-in regression protection"
+      - "Higher code quality"
+  
+  # Maliyet İzleme ve Raporlama
+  cost_monitoring:
+    enabled: true
+    track_metrics:
+      - "tokens_per_request"
+      - "cost_per_request"
+      - "cost_per_feature"
+      - "model_usage_distribution"
+      - "cache_hit_rate"
+      - "first_attempt_success_rate"
+    
+    alerts:
+      cost_per_feature_threshold: 0.10  # $0.10 üzeri uyar
+      token_inefficiency_threshold: 2.0  # Output/input ratio > 2.0
+      
+    optimization_targets:
+      first_attempt_success: 80  # %80+
+      average_iterations: 3  # 2-3 ideal
+      cost_per_feature: 0.20  # $0.10-0.30
+      token_efficiency_ratio: 0.4  # 0.3-0.4
+  
+  # Model-Specific Optimizations
+  model_specific:
+    claude:
+      use_xml_structure: true
+      explicit_tasks: true
+      provide_examples: true
+      
+    gpt:
+      detailed_instructions: true
+      step_by_step: true
+      use_system_message: true
+      
+    gemini:
+      concise_prompts: true
+      direct_instructions: true
+      minimal_context: true
+
+# ============================================
+# REAL WORLD OPTIMIZATION EXAMPLES
+# ============================================
+optimization_examples:
+  stock_data_analysis:
+    old_approach:
+      prompt: "Create complete stock analysis app"
+      model: "gpt-4"
+      tokens_input: 3000
+      tokens_output: 8000
+      cost: 0.30
+      iterations: 10
+      time_hours: 2.5
+      success_rate: "low"
+      
+    new_approach:
+      steps:
+        - step: "Research best library"
+          model: "gpt-4-mini"
+          tokens: 300
+          cost: 0.001
+          
+        - step: "Setup yfinance"
+          model: "claude-sonnet"
+          tokens: 350
+          cost: 0.005
+          
+        - step: "Add indicators"
+          model: "claude-sonnet"
+          tokens: 480
+          cost: 0.007
+          
+        - step: "Visualization"
+          model: "claude-sonnet"
+          tokens: 410
+          cost: 0.006
+          
+        - step: "Tests"
+          model: "gpt-4-mini"
+          tokens: 700
+          cost: 0.003
+      
+      total_cost: 0.022  # 93% reduction
+      total_time_minutes: 25  # 87% reduction
+      iterations_per_step: 1  # vs 10+ total
+      success_rate: "high"
+      test_coverage: 85
+
+# ============================================
+# ANTI-PATTERNS: Avoid These!
+# ============================================
+  anti_patterns:
+  coding_before_research:
+    description: "Starting to code without researching existing solutions"
+    consequence: "Wasted time, poor quality, multiple iterations"
+    solution: "Always run research agent first"
+  
+  excessive_approvals:
+    description: "Requesting approval for every small action"
+    consequence: "Slow progress, user frustration"
+    solution: "Use risk-based autonomy, auto-execute safe operations"
+  
+  reinventing_wheel:
+    description: "Writing from scratch when proven solutions exist"
+    consequence: "Time waste, bugs, missing best practices"
+    solution: "Leverage research findings, adapt existing code"
+  
+  ignoring_browser_feedback:
+    description: "Not testing in browser until late"
+    consequence: "Issues discovered too late"
+    solution: "Early and continuous browser validation"
+  
+  one_size_fits_all_autonomy:
+    description: "Same autonomy level for all contexts"
+    consequence: "Too restrictive or too risky"
+    solution: "Context-aware autonomy (dev vs prod)"
+  
+  no_session_persistence:
+    description: "Not saving session state"
+    consequence: "Start from scratch every time"
+    solution: "Enable auto-save and checkpoints"
+  
+  wrong_model_selection:
+    description: "Using expensive model for simple tasks"
+    consequence: "10x unnecessary costs"
+    solution: "Smart model routing"
+
+# ============================================
+# SESSION PERSISTENCE: Kaldığı Yerden Devam Etme
+# ============================================
+session_persistence:
+  enabled: true
+  priority: "critical"
+  
+  # Storage Backend
+  storage:
+    type: "sqlite"  # or "postgresql" for production
+    database_path: ".antigravity/sessions.db"
+    auto_create: true
+    encryption: false  # Set true for sensitive projects
+    
+  # Auto-Save Configuration
+  auto_save:
+    enabled: true
+    
+    save_triggers:
+      - "on_every_message"
+      - "on_agent_state_change"
+      - "on_project_context_update"
+      - "periodic_interval"
+    
+    periodic_interval: 60  # seconds
+    
+    what_to_save:
+      conversation_history: true
+      agent_states: true
+      project_context: true
+      user_preferences: true
+      learned_patterns: true
+  
+  # Checkpoint System
+  checkpoints:
+    enabled: true
+    
+    auto_checkpoint:
+      enabled: true
+      interval: 600  # 10 minutes
+      max_auto_checkpoints: 10  # Keep last 10
+      
+    manual_checkpoint:
+      enabled: true
+      command: "create checkpoint <name>"
+      
+    checkpoint_on_events:
+      - "session_shutdown"
+      - "major_milestone"
+      - "before_risky_operation"
+      - "user_request"
+    
+    cleanup_policy:
+      keep_last_n: 20
+      max_age_days: 90
+  
+  # Resume Capability
+  resume:
+    enabled: true
+    auto_prompt_on_startup: true
+    
+    resume_options:
+      - "from_last_session"
+      - "from_checkpoint"
+      - "new_session"
+    
+    what_to_restore:
+      conversation_history: true
+      conversation_limit: 100  # Last N messages
+      
+      agent_states: true
+      restore_active_agents: true
+      
+      project_context: true
+      
+      long_term_memory: true
+      memory_search_limit: 10
+  
+  # Database Schema
+  tables:
+    sessions:
+      columns:
+        - "session_id TEXT PRIMARY KEY"
+        - "project_id TEXT NOT NULL"
+        - "user_id TEXT"
+        - "created_at TEXT NOT NULL"
+        - "updated_at TEXT NOT NULL"
+        - "last_activity TEXT NOT NULL"
+        - "session_type TEXT DEFAULT 'DEVELOPMENT'"
+        - "metadata TEXT"
+      indexes:
+        - "idx_session_project ON sessions(project_id, updated_at DESC)"
+    
+    conversation_history:
+      columns:
+        - "message_id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "session_id TEXT NOT NULL"
+        - "role TEXT NOT NULL"
+        - "content TEXT NOT NULL"
+        - "timestamp TEXT NOT NULL"
+        - "message_type TEXT DEFAULT 'text'"
+        - "metadata TEXT"
+        - "tokens_used INTEGER"
+        - "model_used TEXT"
+      indexes:
+        - "idx_conversation_session ON conversation_history(session_id, timestamp DESC)"
+    
+    agent_states:
+      columns:
+        - "state_id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "session_id TEXT NOT NULL"
+        - "agent_name TEXT NOT NULL"
+        - "agent_type TEXT NOT NULL"
+        - "state_data TEXT NOT NULL"
+        - "checkpoint_name TEXT"
+        - "created_at TEXT NOT NULL"
+        - "is_active BOOLEAN DEFAULT 1"
+      indexes:
+        - "idx_agent_states_session ON agent_states(session_id, is_active)"
+    
+    project_context:
+      columns:
+        - "context_id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "session_id TEXT NOT NULL"
+        - "project_path TEXT"
+        - "tech_stack TEXT"
+        - "phase TEXT DEFAULT 'development'"
+        - "autonomy_level TEXT DEFAULT 'high'"
+        - "rules TEXT"
+        - "patterns TEXT"
+        - "created_at TEXT NOT NULL"
+        - "updated_at TEXT NOT NULL"
+    
+    long_term_memory:
+      columns:
+        - "memory_id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "memory_type TEXT NOT NULL"
+        - "content TEXT NOT NULL"
+        - "keywords TEXT"
+        - "embedding BLOB"
+        - "relevance_score REAL DEFAULT 1.0"
+        - "last_accessed TEXT"
+        - "access_count INTEGER DEFAULT 0"
+        - "created_at TEXT NOT NULL"
+        - "updated_at TEXT NOT NULL"
+    
+    checkpoints:
+      columns:
+        - "checkpoint_id INTEGER PRIMARY KEY AUTOINCREMENT"
+        - "session_id TEXT NOT NULL"
+        - "checkpoint_name TEXT NOT NULL"
+        - "checkpoint_type TEXT"
+        - "state_snapshot TEXT NOT NULL"
+        - "description TEXT"
+        - "created_at TEXT NOT NULL"
+  
+  # Lifecycle Hooks
+  lifecycle_hooks:
+    on_startup:
+      - "check_previous_sessions"
+      - "prompt_user_to_resume"
+      - "load_session_context"
+      - "restore_agent_states"
+      - "load_long_term_memories"
+      
+    on_message:
+      - "save_to_history"
+      - "update_last_activity"
+      - "trigger_periodic_save_if_needed"
+      
+    on_agent_state_change:
+      - "save_agent_state"
+      - "update_session_metadata"
+      
+    on_shutdown:
+      - "create_final_checkpoint"
+      - "save_all_pending_states"
+      - "display_session_summary"
+      - "cleanup_temp_data"
+  
+  # Memory Management
+  memory_management:
+    short_term:
+      type: "in_memory_ram"
+      purpose: "Current session working memory"
+      lifetime: "session_duration"
+      max_size_mb: 512
+      
+    long_term:
+      type: "persistent_database"
+      purpose: "Cross-session knowledge"
+      lifetime: "permanent"
+      cleanup_policy:
+        remove_unused_after_days: 180
+        max_total_memories: 10000
+  
+  # Semantic Memory (Vector DB)
+  semantic_memory:
+    enabled: true
+    provider: "mem0"  # or "chromadb", "pinecone"
+    
+    use_for:
+      - "learned_patterns"
+      - "user_preferences"
+      - "successful_solutions"
+      - "code_snippets"
+      
+    embedding_model: "text-embedding-ada-002"
+    similarity_threshold: 0.85
+    max_results: 10
+  
+  # Session Recovery
+  recovery:
+    auto_recovery: true
+    
+    on_crash:
+      - "load_last_checkpoint"
+      - "restore_to_safe_state"
+      - "notify_user_of_recovery"
+      
+    corruption_handling:
+      - "validate_database_integrity"
+      - "repair_if_possible"
+      - "fallback_to_backup"
+      - "create_new_if_unrecoverable"
+
+# ============================================
+# STARTUP SEQUENCE: Antigravity Açılışında
+# ============================================
+startup_sequence:
+  step_1_initialization:
+    action: "Initialize session manager"
+    description: "Create or connect to sessions.db"
+    
+  step_2_project_detection:
+    action: "Detect current project"
+    method: "Check .antigravity/ directory and git root"
+    
+  step_3_session_lookup:
+    action: "Search for previous sessions"
+    query: "Find sessions for this project_id, order by last_activity DESC"
+    
+  step_4_user_prompt:
+    action: "Ask user to resume or start new"
+    options:
+      - text: "Resume from last session"
+        action: "load_session"
+      - text: "Start new session"
+        action: "create_session"
+      - text: "Resume from specific checkpoint"
+        action: "list_checkpoints_and_select"
+    
+  step_5_context_loading:
+    if_resume:
+      - "Load last 100 conversation messages"
+      - "Restore all active agent states"
+      - "Load project context (tech stack, phase, autonomy)"
+      - "Search long-term memory for relevant patterns"
+      - "Display session summary"
+    if_new:
+      - "Create new session ID"
+      - "Initialize empty context"
+      - "Load project-level configurations"
+  
+  step_6_ready:
+    message: "✅ Session ready! How can I help you today?"
+
+# ============================================
+# SHUTDOWN SEQUENCE: Antigravity Kapanışında
+# ============================================
+shutdown_sequence:
+  step_1_save_pending:
+    action: "Save all pending changes"
+    what:
+      - "Unsaved messages"
+      - "Agent states"
+      - "Project context updates"
+  
+  step_2_create_checkpoint:
+    action: "Create automatic shutdown checkpoint"
+    checkpoint_name: "auto_save_shutdown_<timestamp>"
+    checkpoint_type: "automatic"
+    
+  step_3_session_summary:
+    action: "Display session statistics"
+    show:
+      - "Session duration"
+      - "Messages exchanged"
+      - "Checkpoints created"
+      - "Tasks completed"
+      - "Cost estimate"
+    
+  step_4_cleanup:
+    action: "Cleanup temporary data"
+    clean:
+      - "Temp files"
+      - "Cache if needed"
+      - "Lock files"
+  
+  step_5_goodbye:
+    message: "💾 Session saved. See you later! 👋"
+
+# ============================================
+# USAGE EXAMPLES
+# ============================================
+session_persistence_examples:
+  example_1_normal_shutdown:
+    scenario: "User closes Antigravity normally"
+    sequence:
+      - event: "User: Ctrl+C or close window"
+      - action: "Antigravity: 💾 Saving final checkpoint..."
+      - action: "Create checkpoint 'auto_save_shutdown_20260118_143045'"
+      - action: "Save: 47 messages, 3 agent states, project context"
+      - message: "✅ Session saved successfully!"
+      - info: "Session ID: session_a3f9b2c1d4e5f6g7"
+      - message: "See you later! 👋"
+  
+  example_2_resume_session:
+    scenario: "User reopens Antigravity for same project"
+    sequence:
+      - action: "Antigravity: 🚀 Starting..."
+      - action: "Detect project: /Users/dev/my-app"
+      - action: "Found session: session_a3f9b2c1d4e5f6g7"
+      - prompt: "📂 Found previous session\n   Last activity: 2026-01-18 14:30:45\n   Messages: 47\n\n❓ Resume from last session? (y/n):"
+      - user: "y"
+      - action: "📥 Loading context..."
+      - load: "✅ Loaded last 10 messages"
+      - load: "✅ Project context loaded"
+      - info: "   Tech Stack: Python, Flask, PostgreSQL"
+      - info: "   Phase: development"
+      - info: "   Autonomy: high"
+      - load: "✅ 3 active agents restored"
+      - info: "   • research_agent (research)"
+      - info: "   • backend_agent (code_generator)"
+      - info: "   • testing_agent (testing)"
+      - load: "✅ 8 relevant memories loaded"
+      - message: "\n✅ Session restored! Continuing where you left off..."
+      - message: "\nHow can I help you today?"
+  
+  example_3_checkpoint_restore:
+    scenario: "Restore from specific checkpoint"
+    sequence:
+      - user: "Restore from checkpoint auth_halfway"
+      - action: "🔍 Searching for checkpoint 'auth_halfway'..."
+      - action: "Found: checkpoint_id=42, created=2026-01-18 12:15:30"
+      - action: "📦 Restoring state from checkpoint..."
+      - restore: "Conversation: 25 messages"
+      - restore: "Agents: 2 (backend_agent, testing_agent)"
+      - restore: "Context: Authentication implementation 60% complete"
+      - message: "✅ State restored to: 2026-01-18 12:15:30"
+      - message: "You are now at the point where authentication was halfway done."
+  
+  example_4_crash_recovery:
+    scenario: "Antigravity crashed unexpectedly"
+    sequence:
+      - event: "Unexpected crash"
+      - restart: "User restarts Antigravity"
+      - action: "🔄 Detected abnormal shutdown"
+      - action: "Loading last checkpoint..."
+      - load: "Checkpoint 'auto_save_20260118_143000' (5 min ago)"
+      - restore: "✅ Recovered to 5 minutes before crash"
+      - message: "⚠️ Previous session ended unexpectedly"
+      - message: "✅ Recovered successfully! Lost: ~5 min of work"
+
+# ============================================
+# MULTI-AGENT SYSTEM: Paralel Ajan Orkestrasyonu
+# ============================================
+multi_agent_system:
+  enabled: true
+  priority: "critical"
+  max_parallel_agents: 7
+  
+  # Orchestrator (Koordinatör)
+  orchestrator:
+    enabled: true
+    priority: 0  # En yüksek - hepsini yönetir
+    
+    responsibilities:
+      - "task_decomposition"
+      - "agent_selection"
+      - "parallel_orchestration"
+      - "conflict_resolution"
+      - "progress_monitoring"
+      - "result_integration"
+    
+    strategies:
+      sequential: "Sıralı görevler için"
+      parallel: "Bağımsız görevler için"
+      adaptive: "Dinamik, duruma göre"  # RECOMMENDED
+    
+    conflict_resolution:
+      auto_resolve: true
+      methods:
+        - "semantic_merge"
+        - "agent_negotiation"
+        - "human_escalation"  # Karmaşık durumlar
+  
+  # Agent Definitions (13 Uzman Ajan)
+  agents:
+    research:
+      enabled: true
+      priority: 1
+      type: "research"
+      auto_trigger: true  # Her görevde otomatik başla
+      
+      responsibilities:
+        - "github_search"
+        - "stackoverflow_search"
+        - "package_registry_search"
+        - "code_analysis"
+        - "pattern_extraction"
+        - "recommendation_synthesis"
+      
+      output:
+        - "research_report"
+        - "recommended_libraries"
+        - "reusable_patterns"
+        - "best_practices"
+      
+      time_estimate: "2-5 minutes"
+      runs_before: ["architect", "backend", "frontend"]
+    
+    architect:
+      enabled: true
+      priority: 2
+      type: "architecture"
+      
+      responsibilities:
+        - "system_design"
+        - "tech_stack_selection"
+        - "design_pattern_choice"
+        - "data_model_design"
+        - "api_contract_definition"
+        - "scalability_planning"
+      
+      output:
+        - "architecture_diagrams"
+        - "tech_stack_justification"
+        - "design_patterns_doc"
+        - "data_models"
+        - "api_specifications"
+      
+      time_estimate: "5-15 minutes"
+      runs_after: ["research"]
+      runs_before: ["backend", "frontend", "database"]
+    
+    backend:
+      enabled: true
+      priority: 3
+      type: "code_generator"
+      parallel_group: "implementation"
+      
+      technologies:
+        - "python:flask,django,fastapi"
+        - "nodejs:express,nestjs"
+        - "java:spring_boot"
+        - "go:gin,echo"
+      
+      responsibilities:
+        - "api_endpoints"
+        - "business_logic"
+        - "database_operations"
+        - "auth_implementation"
+        - "third_party_integration"
+        - "error_handling"
+      
+      parallel_with: ["frontend", "database", "testing"]
+      depends_on: ["architect"]
+      communicates_with: ["frontend", "database"]
+    
+    frontend:
+      enabled: true
+      priority: 3
+      type: "code_generator"
+      parallel_group: "implementation"
+      
+      technologies:
+        - "react"
+        - "vue"
+        - "angular"
+        - "svelte"
+      
+      responsibilities:
+        - "ui_components"
+        - "state_management"
+        - "api_integration"
+        - "responsive_design"
+        - "accessibility"
+        - "performance_optimization"
+      
+      parallel_with: ["backend", "database", "testing"]
+      depends_on: ["architect", "backend:api_contract"]
+    
+    database:
+      enabled: true
+      priority: 3
+      type: "database"
+      parallel_group: "implementation"
+      
+      responsibilities:
+        - "schema_design"
+        - "index_optimization"
+        - "migration_scripts"
+        - "seed_data"
+        - "query_optimization"
+      
+      parallel_with: ["backend", "frontend", "testing"]
+      coordinates_with: ["backend"]
+    
+    testing:
+      enabled: true
+      priority: 3
+      type: "testing"
+      parallel_group: "implementation"
+      auto_generate: true
+      
+      test_types:
+        - "unit"
+        - "integration"
+        - "e2e"
+      
+      min_coverage: 85
+      
+      responsibilities:
+        - "unit_test_generation"
+        - "integration_tests"
+        - "e2e_scenarios"
+        - "coverage_analysis"
+        - "performance_testing"
+      
+      parallel_with: ["backend", "frontend", "database"]
+    
+    security:
+      enabled: true
+      priority: 4
+      type: "security"
+      parallel_group: "validation"
+      
+      responsibilities:
+        - "vulnerability_scanning"
+        - "dependency_security"
+        - "owasp_compliance"
+        - "secret_detection"
+        - "security_best_practices"
+      
+      blocking_severity: ["high", "critical"]
+      parallel_with: ["performance", "documentation"]
+      runs_after: ["backend", "frontend"]
+    
+    performance:
+      enabled: true
+      priority: 4
+      type: "performance"
+      parallel_group: "validation"
+      
+      responsibilities:
+        - "code_profiling"
+        - "bottleneck_detection"
+        - "optimization_recommendations"
+        - "load_testing"
+      
+      parallel_with: ["security", "documentation"]
+    
+    documentation:
+      enabled: true
+      priority: 4
+      type: "documentation"
+      parallel_group: "validation"
+      
+      responsibilities:
+        - "api_documentation"
+        - "code_comments"
+        - "readme_generation"
+        - "architecture_docs"
+        - "user_guides"
+      
+      formats:
+        - "markdown"
+        - "openapi"
+        - "jsdoc"
+      
+      parallel_with: ["security", "performance"]
+    
+    code_review:
+      enabled: true
+      priority: 5
+      type: "reviewer"
+      
+      responsibilities:
+        - "code_quality_analysis"
+        - "best_practices_enforcement"
+        - "code_smell_detection"
+        - "complexity_analysis"
+        - "improvement_suggestions"
+      
+      runs_after: ["implementation", "validation"]
+      approval_required_for:
+        - "production_deployment"
+        - "breaking_changes"
+    
+    debug:
+      enabled: true
+      priority: "on_demand"
+      type: "debugger"
+      
+      triggers:
+        - "test_failure"
+        - "runtime_error"
+        - "user_request"
+      
+      responsibilities:
+        - "error_log_analysis"
+        - "root_cause_detection"
+        - "bug_reproduction"
+        - "fix_generation"
+        - "regression_prevention"
+      
+      uses_rise: true  # Recursive IntroSpEction
+    
+    devops:
+      enabled: true
+      priority: 6  # Son aşama
+      type: "deployment"
+      
+      responsibilities:
+        - "ci_cd_pipeline"
+        - "containerization"
+        - "orchestration"
+        - "deployment_automation"
+        - "monitoring_setup"
+      
+      technologies:
+        - "docker"
+        - "kubernetes"
+        - "github_actions"
+        - "terraform"
+      
+      runs_last: true
+  
+  # Paralel Çalışma Yapılandırması
+  parallel_execution:
+    enabled: true
+    
+    groups:
+      implementation:
+        agents: ["backend", "frontend", "database", "testing"]
+        max_concurrent: 4
+        coordination: "api_contracts"
+        
+      validation:
+        agents: ["security", "performance", "documentation"]
+        max_concurrent: 3
+        runs_after: ["implementation"]
+    
+    dependencies:
+      backend:
+        depends_on: ["architect"]
+        provides: ["api_contracts"]
+        
+      frontend:
+        depends_on: ["architect", "backend:api_contracts"]
+        
+      database:
+        depends_on: ["architect"]
+        coordinates_with: ["backend"]
+        
+      testing:
+        depends_on: ["backend", "frontend", "database"]
+        
+      security:
+        depends_on: ["backend", "frontend"]
+        blocking: true
+        
+      devops:
+        depends_on: ["all"]
+  
+  # Git Worktree Stratejisi
+  git_workflow:
+    use_worktrees: true
+    enabled: true
+    
+    worktree_structure:
+      base_path: "../antigravity-worktrees"
+      
+      naming:
+        pattern: "agent/{agent_type}/{task_id}"
+        examples:
+          - "agent/backend/task-123"
+          - "agent/frontend/task-123"
+          - "agent/database/task-123"
+      
+      isolation:
+        separate_directories: true
+        independent_commits: true
+        parallel_safe: true
+    
+    merge_strategy:
+      auto_merge: true
+      strategy: "recursive"
+      
+      conflict_handling:
+        auto_resolve: "simple_conflicts"
+        negotiation: "medium_conflicts"
+        human_decision: "complex_conflicts"
+      
+      merge_order:
+        1: "database"  # Önce schema
+        2: "backend"   # Sonra backend
+        3: "frontend"  # Sonra frontend
+        4: "testing"   # En son testler
+  
+  # İletişim Protokolü
+  communication:
+    enabled: true
+    
+    channels:
+      - "direct_message"  # Ajan-ajan
+      - "broadcast"       # Tüm ajanlara
+      - "orchestrator"    # Koordinatör üzerinden
+    
+    message_types:
+      api_contract_update:
+        from: ["backend"]
+        to: ["frontend"]
+        requires_ack: true
+        
+      schema_change:
+        from: ["database"]
+        to: ["backend"]
+        requires_ack: true
+        
+      architecture_decision:
+        from: ["architect"]
+        to: ["all"]
+        broadcast: true
+      
+      conflict_detected:
+        from: ["any"]
+        to: ["orchestrator"]
+        priority: "high"
+  
+  # Monitoring & Metrics
+  monitoring:
+    enabled: true
+    real_time_dashboard: true
+    
+    track_metrics:
+      - "agent_status"
+      - "progress_percentage"
+      - "eta_remaining"
+      - "parallel_efficiency"
+      - "conflict_count"
+      - "resolution_time"
+      - "speedup_factor"
+      - "cost_per_agent"
+      - "quality_score"
+    
+    alerts:
+      agent_timeout:
+        threshold_minutes: 30
+        action: "notify_orchestrator"
+        
+      conflict_detected:
+        action: "pause_and_resolve"
+        
+      quality_below_threshold:
+        threshold: 7.0
+        action: "request_revision"
+  
+  # Memory Bank Integration
+  memory_bank:
+    enabled: true
+    
+    save_on_completion:
+      - "successful_patterns"
+      - "parallel_workflows"
+      - "research_findings"
+      - "architecture_decisions"
+      - "conflict_resolutions"
+      - "optimization_techniques"
+    
+    retrieve_on_start:
+      - "similar_past_projects"
+      - "relevant_patterns"
+      - "known_pitfalls"
+      - "recommended_approaches"
+    
+    auto_apply:
+      proven_patterns: true
+      threshold_similarity: 0.85
+
+# ============================================
+# MULTI-AGENT EXAMPLES
+# ============================================
+multi_agent_examples:
+  example_1_ecommerce_cart:
+    request: "E-ticaret sepet sistemi yap"
+    
+    orchestrator_plan:
+      phase_0_research:
+        agents: ["research"]
+        duration: "5 min"
+        parallel: false
+        
+      phase_1_architecture:
+        agents: ["architect"]
+        duration: "10 min"
+        parallel: false
+        depends_on: ["research"]
+        
+      phase_2_implementation:
+        agents: ["backend", "frontend", "database", "testing"]
+        duration: "30 min"
+        parallel: true
+        depends_on: ["architect"]
+        
+      phase_3_validation:
+        agents: ["security", "performance", "documentation"]
+        duration: "10 min"
+        parallel: true
+        depends_on: ["implementation"]
+        
+      phase_4_review:
+        agents: ["code_review"]
+        duration: "5 min"
+        parallel: false
+        depends_on: ["validation"]
+        
+      phase_5_deployment:
+        agents: ["devops"]
+        duration: "5 min"
+        parallel: false
+        depends_on: ["code_review"]
+    
+    total_time: "65 minutes"
+    sequential_time: "6-8 hours"
+    speedup: "5.5-7.4x"
+    
+    parallel_groups:
+      implementation: 4  # Backend + Frontend + Database + Testing
+      validation: 3      # Security + Performance + Documentation
+    
+    conflicts_expected: 0-2
+    auto_resolved: "90%"
+  
+  example_2_authentication_microservice:
+    request: "JWT authentication microservice"
+    
+    orchestrator_plan:
+      phases:
+        - research: ["research"] # 3 min
+        - architecture: ["architect"] # 7 min
+        - implementation: ["backend", "database", "security", "testing"] # 25 min (parallel)
+        - docs: ["documentation"] # 5 min
+        - deploy: ["devops"] # 5 min
+    
+    total_time: "45 minutes"
+    sequential_time: "4-5 hours"
+    speedup: "5.3-6.7x"

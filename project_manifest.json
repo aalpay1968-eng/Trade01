@@ -1,0 +1,41 @@
+{
+  "project_name": "AI_TradingView_Clone",
+  "version": "2.0.0",
+  "description": "Advanced financial platform featuring dual-chart support (Lightweight Charts & ECharts), Walk-Forward optimization, and AI-driven geopolitical/macroeconomic news analysis.",
+  
+  "tech_stack": {
+    "frontend": {
+      "framework": "React + Vite",
+      "language": "TypeScript",
+      "styling": "Tailwind CSS",
+      "charting": ["TradingView Lightweight Charts", "Apache ECharts"]
+    },
+    "backend": {
+      "framework": "Python (FastAPI)",
+      "async_support": true,
+      "data_source": "CCXT (Crypto), Yahoo Finance (Stocks)",
+      "database": "PostgreSQL with TimescaleDB",
+      "communication": "WebSocket (Real-time)"
+    },
+    "ai_ml": {
+      "nlp": "Hugging Face Transformers (FinBERT)",
+      "optimization": "Scikit-Optimize / DEAP (Genetic Algorithms)",
+      "data_analysis": "Pandas, NumPy"
+    }
+  },
+
+  "github_references": {
+    "charts_lw": "https://github.com/tradingview/lightweight-charts",
+    "charts_echarts": "https://github.com/apache/echarts",
+    "data_ccxt": "https://github.com/ccxt/ccxt",
+    "ai_nlp": "https://github.com/huggingface/transformers"
+  },
+
+  "development_phases": [
+    "setup_and_infrastructure",
+    "backend_data_engine",
+    "frontend_dual_charts",
+    "optimization_engine",
+    "ai_news_integration"
+  ]
+}

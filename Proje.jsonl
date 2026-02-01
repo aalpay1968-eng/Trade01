@@ -1,0 +1,85 @@
+{"type":"project_metadata","project_id":"antigravity-enhanced","project_name":"Google Antigravity - Enhanced AI Development Platform","version":"2.0.0","created_at":"2026-01-18","last_updated":"2026-01-18","description":"AI-first development platform with research capabilities, autonomous operation, model optimization, and persistent session management","author":"AI Development Team","license":"Proprietary"}
+{"type":"core_principles","principle":"research_first","priority":1,"description":"Always research GitHub/StackOverflow before coding","mandatory":true,"impact":"70% time savings, proven solutions"}
+{"type":"core_principles","principle":"autonomous_operation","priority":2,"description":"Risk-based autonomy - minimal human approval","mandatory":true,"impact":"90% fewer interruptions, 10x faster"}
+{"type":"core_principles","principle":"model_efficiency","priority":3,"description":"Smart model routing and token optimization","mandatory":true,"impact":"70-90% cost reduction"}
+{"type":"core_principles","principle":"session_persistence","priority":4,"description":"Resume from where you left off","mandatory":true,"impact":"Seamless experience across sessions"}
+{"type":"core_principles","principle":"small_steps","priority":5,"description":"Iterative development - one function at a time","mandatory":true,"impact":"80% first-attempt success"}
+{"type":"technology_stack","category":"ai_models","tier":"reasoning_heavy","models":["claude-opus-4","gpt-4.1","gemini-3-pro"],"use_for":["complex_architecture","multi_step_reasoning","difficult_debugging"],"cost":"high","quality":"maximum"}
+{"type":"technology_stack","category":"ai_models","tier":"balanced","models":["claude-sonnet-4","gpt-4.1-mini","gemini-2.0"],"use_for":["code_generation","test_writing","refactoring","documentation"],"cost":"medium","quality":"high"}
+{"type":"technology_stack","category":"ai_models","tier":"fast_simple","models":["gpt-4.1-nano","codestral","llama-4-maverick"],"use_for":["code_completion","simple_fixes","formatting","boilerplate"],"cost":"low","quality":"good"}
+{"type":"technology_stack","category":"persistence","components":["SQLite","Vector Database","Semantic Memory"],"purpose":"Session management and long-term memory"}
+{"type":"technology_stack","category":"research","components":["GitHub API","Stack Overflow API","PyPI/npm search"],"purpose":"Prior art discovery"}
+{"type":"system_architecture","component":"research_agent","type":"agent","priority":1,"responsibilities":["search_github","analyze_repos","extract_patterns","recommend_solutions"],"runs_before":["architect","code_generator"],"estimated_time":"2-5 minutes","success_criteria":"Find proven solutions 80%+ cases"}
+{"type":"system_architecture","component":"code_generator_agent","type":"agent","priority":2,"responsibilities":["write_code","adapt_patterns","implement_features"],"depends_on":["research"],"uses_research_findings":true}
+{"type":"system_architecture","component":"testing_agent","type":"agent","priority":3,"responsibilities":["generate_tests","run_tests","validate_coverage"],"min_coverage":85,"auto_generate":true}
+{"type":"system_architecture","component":"security_agent","type":"agent","priority":4,"responsibilities":["vulnerability_scan","dependency_check","owasp_compliance"],"blocking_severity":["high","critical"]}
+{"type":"system_architecture","component":"session_manager","type":"core_system","responsibilities":["save_conversations","manage_checkpoints","restore_state","long_term_memory"],"storage":"SQLite + Vector DB","auto_save_interval":60}
+{"type":"workflow","phase":"startup","step":1,"action":"check_previous_session","description":"Look for existing session for this project","user_prompt":"Resume from last session?"}
+{"type":"workflow","phase":"startup","step":2,"action":"restore_context","description":"Load conversation history, agent states, project context","automatic":true}
+{"type":"workflow","phase":"startup","step":3,"action":"load_long_term_memory","description":"Retrieve relevant learned patterns and preferences","automatic":true}
+{"type":"workflow","phase":"development","step":1,"action":"receive_user_request","description":"User provides feature request or task"}
+{"type":"workflow","phase":"development","step":2,"action":"research_phase","description":"Research Agent searches GitHub/SO for solutions","estimated_time":"2-5 min","auto_save":true}
+{"type":"workflow","phase":"development","step":3,"action":"synthesis","description":"Synthesize approach from research findings","output":"Recommended approach + reusable components"}
+{"type":"workflow","phase":"development","step":4,"action":"iterative_implementation","description":"Implement in small steps, test each","approach":"one_function_at_a_time"}
+{"type":"workflow","phase":"development","step":5,"action":"validation","description":"Run tests, security scan, quality check","auto_save":true}
+{"type":"workflow","phase":"shutdown","step":1,"action":"create_final_checkpoint","description":"Save complete state before exit","checkpoint_type":"automatic","mandatory":true}
+{"type":"workflow","phase":"shutdown","step":2,"action":"display_summary","description":"Show session summary (messages, checkpoints, progress)"}
+{"type":"configuration","category":"research_settings","enabled":true,"sources":["github","stackoverflow","npm","pypi"],"min_github_stars":50,"min_so_votes":10,"analysis_depth":"comprehensive"}
+{"type":"configuration","category":"autonomy_settings","mode":"context_aware","development":{"autonomy_level":"high","approval_threshold":"HIGH_RISK"},"staging":{"autonomy_level":"medium","approval_threshold":"MEDIUM_RISK"},"production":{"autonomy_level":"low","approval_threshold":"LOW_RISK"},"batch_mode":{"autonomy_level":"maximum","approval_threshold":"CRITICAL","enabled":true}}
+{"type":"configuration","category":"token_optimization","prompt_compression":true,"target_reduction":60,"data_format":"csv_preferred","precision_aware":true,"caching":{"enabled":true,"type":"semantic","similarity_threshold":0.95,"ttl":3600}}
+{"type":"configuration","category":"session_persistence","auto_save_messages":true,"auto_checkpoint_interval":600,"checkpoint_on_shutdown":true,"resume_on_startup":true,"database":"sessions.db","tables":["sessions","conversation_history","agent_states","project_context","long_term_memory","checkpoints"]}
+{"type":"configuration","category":"prompt_engineering","techniques":["chain_of_thought","self_consistency","role_based","meta_prompting"],"use_xml_tags_for_claude":true,"explicit_instructions_for_gpt":true,"concise_for_gemini":true}
+{"type":"database_schema","table":"sessions","columns":["session_id TEXT PRIMARY KEY","project_id TEXT NOT NULL","user_id TEXT","created_at TEXT","updated_at TEXT","last_activity TEXT","session_type TEXT","metadata TEXT"],"indexes":["idx_session_project ON sessions(project_id, updated_at DESC)"]}
+{"type":"database_schema","table":"conversation_history","columns":["message_id INTEGER PRIMARY KEY AUTOINCREMENT","session_id TEXT","role TEXT","content TEXT","timestamp TEXT","metadata TEXT","tokens_used INTEGER","model_used TEXT"],"indexes":["idx_conversation_session ON conversation_history(session_id, timestamp DESC)"]}
+{"type":"database_schema","table":"agent_states","columns":["state_id INTEGER PRIMARY KEY AUTOINCREMENT","session_id TEXT","agent_name TEXT","agent_type TEXT","state_data TEXT","checkpoint_name TEXT","created_at TEXT","is_active BOOLEAN"],"indexes":["idx_agent_states_session ON agent_states(session_id, is_active)"]}
+{"type":"database_schema","table":"project_context","columns":["context_id INTEGER PRIMARY KEY AUTOINCREMENT","session_id TEXT","project_path TEXT","tech_stack TEXT","phase TEXT","autonomy_level TEXT","rules TEXT","patterns TEXT","created_at TEXT","updated_at TEXT"]}
+{"type":"database_schema","table":"long_term_memory","columns":["memory_id INTEGER PRIMARY KEY AUTOINCREMENT","memory_type TEXT","content TEXT","keywords TEXT","embedding BLOB","relevance_score REAL","last_accessed TEXT","access_count INTEGER","created_at TEXT","updated_at TEXT"]}
+{"type":"database_schema","table":"checkpoints","columns":["checkpoint_id INTEGER PRIMARY KEY AUTOINCREMENT","session_id TEXT","checkpoint_name TEXT","checkpoint_type TEXT","state_snapshot TEXT","description TEXT","created_at TEXT"]}
+{"type":"success_metrics","metric":"first_attempt_success_rate","baseline":"40%","target":"80%","improvement":"+100%"}
+{"type":"success_metrics","metric":"development_speed","baseline":"1x","target":"5-10x","improvement":"+400-900%"}
+{"type":"success_metrics","metric":"cost_per_feature","baseline":"$1.00","target":"$0.10-0.30","improvement":"-70-90%"}
+{"type":"success_metrics","metric":"token_efficiency","baseline":"1.0","target":"0.3-0.4","improvement":"-60-70%"}
+{"type":"success_metrics","metric":"average_iterations","baseline":"5-7","target":"2-3","improvement":"-60%"}
+{"type":"success_metrics","metric":"session_resume_time","baseline":"N/A","target":"<5 seconds","improvement":"Seamless continuity"}
+{"type":"guardrails","level":"prompt","checks":["forbidden_patterns","scope_validation","persona_compliance"],"action":"block_dangerous_operations"}
+{"type":"guardrails","level":"model","checks":["hallucination_detection","toxicity_filter","bias_check","pii_detection"],"action":"filter_unsafe_outputs"}
+{"type":"guardrails","level":"action","checks":["risk_assessment","reversibility_check","approval_required"],"action":"request_human_approval_for_high_risk"}
+{"type":"guardrails","level":"infrastructure","checks":["sandbox_isolation","rbac_enforcement","network_restrictions"],"action":"contain_agent_permissions"}
+{"type":"example_use_case","scenario":"stock_data_analysis","user_request":"Fetch and analyze stock data","old_approach":{"model":"gpt-4","cost":"$0.30","time":"2-3 hours","iterations":"10+","success":"low"},"new_approach":{"steps":[{"phase":"research","model":"gpt-4-mini","cost":"$0.001"},{"phase":"setup","model":"claude-sonnet","cost":"$0.005"},{"phase":"indicators","model":"claude-sonnet","cost":"$0.007"},{"phase":"visualization","model":"claude-sonnet","cost":"$0.006"},{"phase":"tests","model":"gpt-4-mini","cost":"$0.003"}],"total_cost":"$0.022","total_time":"25 minutes","success":"high","test_coverage":"85%"},"improvement":{"cost_reduction":"93%","time_reduction":"87%","quality":"much_better"}}
+{"type":"best_practices","category":"research","practice":"always_search_github_first","reasoning":"Don't reinvent the wheel - 36K star libraries exist","impact":"70% time savings"}
+{"type":"best_practices","category":"autonomy","practice":"risk_based_approval","reasoning":"Only ask for HIGH_RISK+ actions","impact":"90% fewer interruptions"}
+{"type":"best_practices","category":"prompting","practice":"compress_prompts","reasoning":"1500 tokens → 400 tokens (73% reduction)","impact":"3x cost savings"}
+{"type":"best_practices","category":"caching","practice":"semantic_caching","reasoning":"Similar queries → cache hit","impact":"70-90% cost savings"}
+{"type":"best_practices","category":"development","practice":"small_iterative_steps","reasoning":"One function at a time, test each","impact":"80% first-attempt success"}
+{"type":"best_practices","category":"persistence","practice":"auto_save_everything","reasoning":"Never lose progress","impact":"Seamless resume experience"}
+{"type":"anti_patterns","pattern":"monolithic_requests","description":"Asking for entire system at once","consequence":"Fragmented code, many iterations","solution":"Break into small tasks"}
+{"type":"anti_patterns","pattern":"wrong_model_for_task","description":"Using GPT-4 for simple formatting","consequence":"10x unnecessary cost","solution":"Smart model routing"}
+{"type":"anti_patterns","pattern":"verbose_prompts","description":"1500 token polite explanations","consequence":"Wasted tokens and money","solution":"Concise, structured prompts"}
+{"type":"anti_patterns","pattern":"no_caching","description":"Asking same question multiple times","consequence":"Repeated costs","solution":"Semantic caching enabled"}
+{"type":"anti_patterns","pattern":"no_session_save","description":"Only saving at end of session","consequence":"Lost progress on crash","solution":"Auto-save every message"}
+{"type":"file_structure","path":".antigravity/","purpose":"Configuration and persistent storage directory"}
+{"type":"file_structure","path":".antigravity/strategy.md","purpose":"Main development strategy document","size":"~50KB"}
+{"type":"file_structure","path":".antigravity/config.yaml","purpose":"YAML configuration and rules","size":"~15KB"}
+{"type":"file_structure","path":".antigravity/quick-guide.md","purpose":"Quick reference guide","size":"~10KB"}
+{"type":"file_structure","path":".antigravity/sessions.db","purpose":"SQLite database for session persistence","auto_created":true}
+{"type":"file_structure","path":".antigravity/project-rules.md","purpose":"Project-specific rules (optional)","user_created":true}
+{"type":"installation","step":1,"action":"create_directory","command":"mkdir .antigravity","description":"Create configuration directory"}
+{"type":"installation","step":2,"action":"copy_documents","files":["strategy.md","config.yaml","quick-guide.md"],"description":"Copy core documents to .antigravity/"}
+{"type":"installation","step":3,"action":"load_into_antigravity","prompt":"Load configurations from .antigravity/, apply to all sessions","description":"Initial document loading"}
+{"type":"installation","step":4,"action":"verify_setup","tests":["Research test: 'stock data analysis'","Autonomy test: 'create test file' (should not ask approval)","Model routing test: check model selection"],"description":"Verify correct operation"}
+{"type":"quick_start","message":"Load from .antigravity/, enable research-first + autonomous mode, development phase, high autonomy. Ready!"}
+{"type":"maintenance","task":"session_cleanup","frequency":"weekly","action":"Delete sessions older than 90 days","script":"DELETE FROM sessions WHERE updated_at < date('now','-90 days')"}
+{"type":"maintenance","task":"checkpoint_cleanup","frequency":"monthly","action":"Keep only last 10 checkpoints per session","script":"Keep recent, delete old auto-save checkpoints"}
+{"type":"maintenance","task":"memory_optimization","frequency":"monthly","action":"Rebuild indexes, vacuum database","script":"VACUUM; REINDEX;"}
+{"type":"version_history","version":"1.0.0","date":"2025-12","changes":["Initial release","Basic code generation"]}
+{"type":"version_history","version":"1.5.0","date":"2026-01","changes":["Added research-first approach","Autonomous operation","Basic session persistence"]}
+{"type":"version_history","version":"2.0.0","date":"2026-01-18","changes":["Model efficiency optimization","Advanced session persistence","Semantic memory","Smart model routing","Token optimization","Prompt engineering techniques","Complete resume capability"]}
+{"type":"roadmap","phase":"current","version":"2.0.0","features":["Research-first","Autonomous operation","Model optimization","Session persistence"],"status":"production_ready"}
+{"type":"roadmap","phase":"next","version":"2.1.0","target":"2026-Q2","features":["Multi-user collaboration","Real-time sync","Cloud session storage","Advanced vector search","Proactive suggestions"],"status":"planned"}
+{"type":"roadmap","phase":"future","version":"3.0.0","target":"2026-Q4","features":["Self-improving prompts","Cross-project learning","Automated architecture evolution","Predictive debugging"],"status":"research"}
+{"type":"deployment","environment":"local","requirements":["Python 3.9+","SQLite 3.35+","10GB disk space","Internet connection"],"startup_time":"<5 seconds"}
+{"type":"deployment","environment":"cloud","options":["Google Cloud","AWS","Azure"],"features":["Shared sessions","Team collaboration","Central memory"],"status":"future"}
+{"type":"support","documentation":"https://docs.antigravity.dev","community":"https://community.antigravity.dev","issues":"https://github.com/antigravity/issues","email":"support@antigravity.dev"}
+{"type":"license","type":"proprietary","restrictions":["Commercial use requires license","No redistribution","No reverse engineering"],"support":"Enterprise support available"}
+{"type":"credits","contributors":["AI Development Team","Research Team","Community Contributors"],"special_thanks":["Google (Platform)","Anthropic (Claude)","OpenAI (GPT)","Open source community"]}
+{"type":"final_note","message":"Antigravity 2.0 - Your AI development partner that never forgets. Research-first, autonomous, efficient, and persistent. Happy coding! 🚀"}

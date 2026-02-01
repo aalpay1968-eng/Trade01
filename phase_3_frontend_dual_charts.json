@@ -1,0 +1,26 @@
+{
+  "phase": "frontend_dual_charts",
+  "objective": "Implement React frontend with a toggle mechanism to switch between Lightweight Charts and ECharts.",
+  "steps": [
+    {
+      "task": "React Initialization",
+      "details": "Initialize Vite + React + TypeScript project. Install `lightweight-charts`, `echarts`, `echarts-for-react`, `tailwindcss`, `axios`."
+    },
+    {
+      "task": "Component: LightweightChartWrapper",
+      "details": "Create a component using `createChart` from `lightweight-charts`. Implement logic to handle real-time WebSocket data updates."
+    },
+    {
+      "task": "Component: EChartsWrapper",
+      "details": "Create a component using `echarts-for-react`. Configure candlestick chart options. Ensure responsive resizing."
+    },
+    {
+      "task": "Chart Switcher Logic",
+      "details": "Create a parent component `ChartContainer` that holds state for `chartEngine` ('lightweight' | 'echarts'). Conditionally render the selected component based on this state."
+    },
+    {
+      "task": "Data Connection",
+      "details": "Use `useEffect` to fetch initial data from Backend API and connect to Backend WebSocket to update both chart types in real-time."
+    }
+  ]
+}

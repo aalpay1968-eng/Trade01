@@ -1,0 +1,22 @@
+{
+  "phase": "backend_data_engine",
+  "objective": "Setup FastAPI server, database schema, and real-time data pipeline.",
+  "steps": [
+    {
+      "task": "Initialize FastAPI Project",
+      "details": "Create project structure with `app/`, `models/`, `api/`, `core/`. Install `fastapi`, `uvicorn`, `sqlalchemy`, `asyncpg`."
+    },
+    {
+      "task": "Database Setup (TimescaleDB)",
+      "details": "Define SQLAlchemy models for OHLCV data. Ensure tables are hypertables for time-series optimization."
+    },
+    {
+      "task": "Integrate CCXT",
+      "details": "Create a service to fetch historical candle data from Binance and save to DB. Implement a WebSocket consumer to stream live prices."
+    },
+    {
+      "task": "API Endpoints",
+      "details": "Create REST endpoints for historical data `/api/history/{symbol}` and a WebSocket endpoint `/ws/market` for real-time updates."
+    }
+  ]
+}

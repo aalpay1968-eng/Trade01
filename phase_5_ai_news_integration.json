@@ -1,0 +1,22 @@
+{
+  "phase": "ai_news_integration",
+  "objective": "Fetch geopolitical/macro news, analyze sentiment using NLP, and overlay events on the chart.",
+  "steps": [
+    {
+      "task": "News Aggregator",
+      "details": "Create a background service (Celery/Redis or cron job) to fetch news from APIs (e.g., NewsAPI, GNews). Filter keywords: 'inflation', 'war', 'election', 'fed', 'interest rate'."
+    },
+    {
+      "task": "Sentiment Analysis (NLP)",
+      "details": "Use Hugging Face `transformers` pipeline with a finance model (e.g., `ProsusAI/finbert`). Score news articles (-1 to 1). Store timestamp, headline, score, and related asset in DB."
+    },
+    {
+      "task": "Event Markers on Chart",
+      "details": "Modify Backend API to include significant news events with timestamps."
+    },
+    {
+      "task": "Visual Integration",
+      "details": "In both Lightweight Charts and ECharts components, add markers (flags/arrows) at timestamps where high-impact news occurred. Show tooltip with headline and sentiment score on hover."
+    }
+  ]
+}

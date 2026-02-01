@@ -1,0 +1,22 @@
+{
+  "phase": "optimization_engine",
+  "objective": "Implement Walk-Forward Optimization and Multi-Objective Optimization engines.",
+  "steps": [
+    {
+      "task": "Backtest Engine",
+      "details": "Create a Python class `BacktestEngine` that takes strategy parameters, iterates through OHLCV data, executes trades, and returns metrics (Sharpe, Drawdown, Profit)."
+    },
+    {
+      "task": "Walk-Forward Logic (WFO)",
+      "details": "Implement a class `WalkForwardOptimizer`. Logic: Split data into In-Sample (IS) and Out-of-Sample (OOS) windows. Optimize params on IS, test on OOS. Iterate through time."
+    },
+    {
+      "task": "Multi-Objective Optimization",
+      "details": "Use a library like `pymoo` or `scikit-optimize`. Optimize for Max Profit and Min Drawdown simultaneously. Return Pareto Frontier results."
+    },
+    {
+      "task": "Optimization API",
+      "details": "Create an endpoint `/api/optimize` that accepts strategy name and parameters. Run WFO and return JSON results including equity curves for both IS and OOS periods."
+    }
+  ]
+}

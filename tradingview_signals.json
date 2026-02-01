@@ -1,0 +1,41 @@
+{
+  "signals": [
+    {
+      "id": 2,
+      "symbol": "TSLA",
+      "action": "SELL",
+      "price": 245.75,
+      "strategy": "MACD Crossover",
+      "interval": null,
+      "exchange": null,
+      "message": null,
+      "quantity": null,
+      "take_profit": null,
+      "stop_loss": null,
+      "timestamp": "2026-01-23T19:42:07.014950",
+      "executed": false,
+      "execution_result": null
+    },
+    {
+      "id": 1,
+      "symbol": "AAPL",
+      "action": "BUY",
+      "price": 185.5,
+      "strategy": "RSI Divergence Test",
+      "interval": null,
+      "exchange": null,
+      "message": null,
+      "quantity": null,
+      "take_profit": null,
+      "stop_loss": null,
+      "timestamp": "2026-01-23T19:41:55.359345",
+      "executed": false,
+      "execution_result": null
+    }
+  ],
+  "settings": {
+    "enabled": false,
+    "max_position_size": 1000,
+    "max_daily_trades": 10
+  }
+}
